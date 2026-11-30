@@ -18,16 +18,6 @@ commands:
 
       - run: sudo apt-get install make openssl
 
-      - run:
-          name: Install dependencies
-          command: |
-            # The image's HashiCorp apt source has an expired key and fails every update; this job needs nothing from it.
-            sudo rm -f $(grep -l hashicorp /etc/apt/sources.list.d/* 2>/dev/null) /dev/null
-            sudo apt-get -y -qq update
-            sudo apt-get -y -qq install python3-pip
-            sudo pip3 install awscli --upgrade
-            sudo pip3 install ansible-core~=2.11.0
-
       - run: curl -L https://github.com/avniproject/avni-infra/archive/master.zip >> ~/infra.zip
 
       - run: |
