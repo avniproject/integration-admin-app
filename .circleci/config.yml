@@ -21,6 +21,8 @@ commands:
       - run:
           name: Install dependencies
           command: |
+            # The image's HashiCorp apt source has an expired key and fails every update; this job needs nothing from it.
+            sudo rm -f $(grep -l hashicorp /etc/apt/sources.list.d/* 2>/dev/null) /dev/null
             sudo apt-get -y -qq update
             sudo apt-get -y -qq install python3-pip
             sudo pip3 install awscli --upgrade
